@@ -1,0 +1,650 @@
+\documentclass[a4paper,14pt,oneside,openany]{memoir}
+
+\usepackage[left=30mm, right=15mm, top=20mm, bottom=20mm]{geometry}
+\pagestyle{plain}
+\parindent=1.25cm
+\usepackage{indentfirst}
+
+\usepackage{polyglossia}
+\setdefaultlanguage[indentfirst=true,forceheadingpunctuation=false]{russian}
+\setotherlanguages{english}
+
+\IfFontExistsTF{Times New Roman}
+{\setmainfont{Times New Roman}
+\newfontfamily\cyrillicfont{Times New Roman}[Script=Cyrillic]}
+{\setmainfont[Script=Cyrillic]{FreeSerif}}
+
+\IfFontExistsTF{Courier New}
+{\setmonofont{Courier New}
+\newfontfamily\cyrillicfonttt{Courier New}[Script=Cyrillic]}
+{\setmonofont[Script=Cyrillic]{FreeMono}}
+
+\IfFontExistsTF{Arial}
+{\setsansfont{Arial}
+\newfontfamily\cyrillicfontsf{Arial}[Script=Cyrillic]}
+{\setsansfont[Script=Cyrillic]{FreeSans}}
+
+\setsecnumdepth{subsection}
+\renewcommand*{\chapterheadstart}{}
+\renewcommand*{\printchaptername}{}
+\renewcommand*{\chapnumfont}{\normalfont\bfseries}
+\renewcommand*{\afterchapternum}{\hspace{1em}}
+\renewcommand*{\printchaptertitle}{\normalfont\bfseries\centering\MakeUppercase}
+\setbeforesecskip{20pt}
+\setaftersecskip{20pt}
+\setsecheadstyle{\raggedright\normalfont\bfseries}
+\setbeforesubsecskip{20pt}
+\setaftersubsecskip{20pt}
+\setsubsecheadstyle{\raggedright\normalfont\bfseries}
+\setbeforesubsubsecskip{14pt}
+\setaftersubsubsecskip{10pt}
+\setsubsubsecheadstyle{\raggedright\normalfont\bfseries}
+
+\addto\captionsrussian{\renewcommand\contentsname{Содержание}}
+\setrmarg{2.55em plus1fil}
+\renewcommand{\aftertoctitle}{\afterchaptertitle \vspace{-\cftbeforechapterskip}}
+\renewcommand*{\cftchapternumwidth}{1.5em}
+\renewcommand*{\cftchapterfont}{\normalfont\MakeUppercase}
+\renewcommand*{\cftchapterpagefont}{\normalfont}
+\renewcommand*{\cftchapterdotsep}{\cftdotsep}
+\renewcommand*{\cftdotsep}{1}
+\renewcommand*{\cftchapterleader}{\cftdotfill{\cftchapterdotsep}}
+\maxtocdepth{subsection}
+
+\tolerance 1414
+\hbadness 1414
+\emergencystretch 1.5em
+\hfuzz 0.3pt
+\vfuzz \hfuzz
+\clubpenalty=10000
+\widowpenalty=10000
+\brokenpenalty=4991
+
+\makeatletter
+    \def\russian@Alph#1{\ifcase#1\or
+       А\or Б\or В\or Г\or Д\or Е\or Ж\or
+       И\or К\or Л\or М\or Н\or
+       П\or Р\or С\or Т\or У\or Ф\or Х\or
+       Ц\or Ш\or Щ\or Э\or Ю\or Я\else\xpg@ill@value{#1}{russian@Alph}\fi}
+    \def\russian@alph#1{\ifcase#1\or
+       а\or б\or в\or г\or д\or е\or ж\or
+       и\or к\or л\or м\or н\or
+       п\or р\or с\or т\or у\or ф\or х\or
+       ц\or ш\or щ\or э\or ю\or я\else\xpg@ill@value{#1}{russian@alph}\fi}
+\makeatother
+
+\usepackage{graphicx, caption, subcaption}
+\graphicspath{{images/}}
+\captionsetup[figure]{font=small, width=\textwidth, name=Рисунок, justification=centering}
+\captionsetup[subfigure]{font=small}
+\captionsetup[table]{singlelinecheck=false,font=small,width=\textwidth,justification=justified}
+\captiondelim{ - }
+\setkeys{Gin}{width=\textwidth}
+\renewcommand{\thesubfigure}{\asbuk{subfigure}}
+\usepackage[section]{placeins}
+\usepackage{float}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linktoc=all,
+    linktocpage=true,
+    linkcolor=red,
+    citecolor=red,
+    urlcolor=red
+}
+
+\usepackage{enumitem}
+\renewcommand*{\labelitemi}{\normalfont{-}}
+\makeatletter
+    \AddEnumerateCounter{\asbuk}{\russian@alph}
+\makeatother
+\renewcommand{\labelenumii}{\asbuk{enumii})}
+\renewcommand{\labelenumiii}{\arabic{enumiii})}
+\setlist{noitemsep, leftmargin=*}
+\setlist[1]{labelindent=\parindent}
+\setlist[2]{leftmargin=\parindent}
+\setlist[3]{leftmargin=\parindent}
+
+\counterwithout{figure}{chapter}
+\counterwithout{equation}{chapter}
+\counterwithout{table}{chapter}
+
+\usepackage{longtable,ltcaption}
+\usepackage{multirow,makecell}
+\usepackage{booktabs}
+\usepackage{soulutf8}
+\usepackage{icomma}
+\usepackage{hyphenat}
+\usepackage{textcomp}
+\usepackage{amsmath}
+
+\usepackage{listings}
+\usepackage{xcolor}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+  backgroundcolor=\color{backcolour},
+  commentstyle=\color{codegreen},
+  keywordstyle=\color{magenta},
+  numberstyle=\tiny\color{codegray},
+  stringstyle=\color{codepurple},
+  basicstyle=\ttfamily\footnotesize,
+  breakatwhitespace=false,
+  breaklines=true,
+  captionpos=b,
+  keepspaces=true,
+  numbers=left,
+  numbersep=5pt,
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  tabsize=4,
+  frame=single,
+  literate=%
+    {а}{{а}}1 {б}{{б}}1 {в}{{в}}1 {г}{{г}}1 {д}{{д}}1
+    {е}{{е}}1 {ё}{{ё}}1 {ж}{{ж}}1 {з}{{з}}1 {и}{{и}}1
+    {й}{{й}}1 {к}{{к}}1 {л}{{л}}1 {м}{{м}}1 {н}{{н}}1
+    {о}{{о}}1 {п}{{п}}1 {р}{{р}}1 {с}{{с}}1 {т}{{т}}1
+    {у}{{у}}1 {ф}{{ф}}1 {х}{{х}}1 {ц}{{ц}}1 {ч}{{ч}}1
+    {ш}{{ш}}1 {щ}{{щ}}1 {ъ}{{ъ}}1 {ы}{{ы}}1
+    {ь}{{ь}}1 {э}{{э}}1 {ю}{{ю}}1 {я}{{я}}1
+    {А}{{А}}1 {Б}{{Б}}1 {В}{{В}}1 {Г}{{Г}}1 {Д}{{Д}}1
+    {Е}{{Е}}1 {Ё}{{Ё}}1 {Ж}{{Ж}}1 {З}{{З}}1 {И}{{И}}1
+    {Й}{{Й}}1 {К}{{К}}1 {Л}{{Л}}1 {М}{{М}}1 {Н}{{Н}}1
+    {О}{{О}}1 {П}{{П}}1 {Р}{{Р}}1 {С}{{С}}1 {Т}{{Т}}1
+    {У}{{У}}1 {Ф}{{Ф}}1 {Х}{{Х}}1 {Ц}{{Ц}}1 {Ч}{{Ч}}1
+    {Ш}{{Ш}}1 {Щ}{{Щ}}1 {Ъ}{{Ъ}}1 {Ы}{{Ы}}1
+    {Ь}{{Ь}}1 {Э}{{Э}}1 {Ю}{{Ю}}1 {Я}{{Я}}1
+    {×}{{$\times$}}1
+}
+\lstset{style=mystyle}
+\renewcommand{\lstlistingname}{Листинг}
+\DeclareCaptionLabelSeparator{dash}{ - }
+\captionsetup[lstlisting]{singlelinecheck=false,font=small,justification=centering,labelsep=dash}
+
+\begin{document}
+\thispagestyle{empty}
+
+\begin{center}
+    МИНИСТЕРСТВО ЦИФРОВОГО РАЗВИТИЯ, СВЯЗИ И МАССОВЫХ КОММУНИКАЦИЙ \\ РОССИЙСКОЙ ФЕДЕРАЦИИ
+
+    \vspace{20pt}
+
+    Федеральное государственное бюджетное образовательное учреждение \\ высшего образования \\
+    «Сибирский государственный университет телекоммуникаций и информатики»
+
+    \vspace{20pt}
+
+    Кафедра телекоммуникационных систем и вычислительных средств \\ (ТС и ВС)
+\end{center}
+
+\vfill
+
+\begin{center}
+    ОТЧЁТ \\
+    о практической работе №2 \\
+    по дисциплине \\
+    \textit{«Основы систем мобильной связи»}
+
+    \vspace{20pt}
+
+    по теме: \\
+    \uppercase{Проектирование радиопокрытия мобильных сетей. Модели распространения сигналов. Бюджеты каналов}
+\end{center}
+
+\vfill
+
+    \noindent Студент: \\
+    \textit{Группа ИКС-433 \hfill Воробьёв Д. А.}
+
+    \vspace{20pt}
+
+    \noindent Преподаватель: \\
+    \textit{заведующий кафедрой \hfill Дроздова В. Г.}
+
+\vfill
+
+\begin{center}
+    Новосибирск 2026 г.
+\end{center}
+
+\newpage
+\setcounter{page}{2}
+\OnehalfSpacing*
+
+\tableofcontents*
+
+\chapter{Практическая работа №2. Проектирование радиопокрытия мобильных сетей. Модели распространения сигналов. Бюджеты каналов}
+\label{ch:lab2}
+
+\section{Цель и задачи работы}
+
+Цель работы: научиться проектировать радиопокрытие сети мобильной связи и рассчитывать радиус действия одной базовой станции (соты).
+
+Задачи работы:
+
+\begin{itemize}
+  \item рассчитать бюджет восходящего канала UL и найти максимально допустимые потери $MAPL_{UL}$;
+  \item рассчитать бюджет нисходящего канала DL и найти максимально допустимые потери $MAPL_{DL}$;
+  \item построить зависимость потерь радиосигнала от расстояния по трём моделям распространения и выбрать модель для заданных условий;
+  \item найти радиусы соты в направлениях UL и DL, по меньшему из них рассчитать площадь одной станции и количество станций для заданной территории.
+\end{itemize}
+
+\section{Краткие теоретические сведения}
+
+\subsection{Радиус соты и потери сигнала}
+
+Сигнал базовой станции (BS) ослабевает по мере удаления от неё. На каком-то расстоянии его уровня уже не хватает для надёжной связи. Это расстояние и называют радиусом соты. Радиус зависит от мощности передатчика, частоты, усиления антенн, чувствительности приёмника и помех.
+
+Потери в свободном пространстве задаются формулой
+
+\begin{equation*}
+PL_{дБ} = 20 \log_{10}\left(\frac{4\pi d f}{c}\right),
+\end{equation*}
+
+где $d$ - расстояние, $f$ - частота сигнала, $c$ - скорость света. Такая модель не учитывает застройку и рельеф, поэтому для планирования сетей её не используют. Операторы берут эмпирические модели, которые получены измерениями.
+
+\subsection{Модели распространения сигнала}
+
+В работе используются три модели.
+
+\textbf{UMiNLOS} (Urban Micro Non-Line-of-Sight) применяется для микросот и фемтосот, в том числе внутри помещений:
+
+\begin{equation*}
+PL(d) = 26 \log_{10}(f[\text{ГГц}]) + 22{,}7 + 36{,}7 \log_{10}(d[\text{м}]).
+\end{equation*}
+
+\textbf{COST231-Hata} применяется для макросот, в диапазоне от 1500 до 2000 МГц:
+
+\begin{equation*}
+PL(d) = A + B \log_{10}(f) - 13{,}82 \log_{10}(h_{BS}) - a(h_{ms}) + s \log_{10}(d),
+\end{equation*}
+
+где $f$ - частота в МГц, $d$ - расстояние в километрах, $h_{BS}$ - высота антенны BS, $A = 46{,}3$, $B = 33{,}9$. Поправка на антенну телефона для большого города:
+
+\begin{equation*}
+a(h_{ms}) = 3{,}2 \left[\log_{10}(11{,}75\, h_{ms})\right]^2 - 4{,}97.
+\end{equation*}
+
+Коэффициент наклона $s = 44{,}9 - 6{,}55 \log_{10}(h_{BS})$.
+
+\textbf{Walfish-Ikegami} применяется для городской застройки с прямыми улицами. В зоне без прямой видимости потери равны $L_0 + L_1 + L_2$, если сумма $L_1 + L_2$ больше нуля, и $L_0$ в остальных случаях. Здесь $L_0 = 32{,}44 + 20\log_{10}(f) + 20\log_{10}(d)$ - потери в свободном пространстве, $L_2$ - потери за счёт крыш, $L_1$ - потери за счёт стен зданий.
+
+\subsection{Бюджеты каналов}
+
+Бюджет канала показывает, какие потери может выдержать сигнал, чтобы приёмник его ещё декодировал. Для нисходящего канала DL:
+
+\begin{equation*}
+TxPower_{BS} - FeederLoss + AntGain_{BS} + MIMOGain - MAPL_{DL} - IM - PenetrationM = RxSens_{UE}.
+\end{equation*}
+
+Для восходящего канала UL мощность передатчика берётся у телефона, а чувствительность у базовой станции:
+
+\begin{equation*}
+TxPower_{UE} - FeederLoss + AntGain_{BS} + MIMOGain - MAPL_{UL} - IM - PenetrationM = RxSens_{BS}.
+\end{equation*}
+
+Чувствительность приёмника:
+
+\begin{equation*}
+RxSens = NoiseFigure + ThermalNoise + RequiredSINR, \qquad ThermalNoise = -174 + 10 \log_{10}(BW),
+\end{equation*}
+
+где $NoiseFigure$ - коэффициент шума приёмника, $RequiredSINR$ - требуемое отношение сигнала к шуму и помехам, $BW$ - полоса в герцах, $-174$ дБм - тепловой шум на 1 Гц при температуре 20 °C.
+
+\subsection{Радиус и площадь соты}
+
+Максимально допустимые потери $MAPL$ откладывают на графике зависимости потерь от расстояния. Точка пересечения горизонтальной линии MAPL с кривой модели даёт радиус соты. Для UL и DL получают два радиуса, и при проектировании берут меньший из них.
+
+Площадь, которую покрывает одна станция, зависит от числа секторов. Для трёхсекторной станции площадь равна $S = 1{,}95 R^2$, где $R$ - радиус соты.
+
+\section{Исходные данные}
+
+Исходные данные из задания приведены в таблице \ref{tab:input}.
+
+\begin{table}[H]
+\centering
+\caption{Исходные данные}
+\label{tab:input}
+\begin{tabular}{|p{9.5cm}|p{3.5cm}|}
+\hline
+Параметр & Значение \\
+\hline
+Мощность передатчика BS & 46 дБм \\
+Мощность передатчика UE & 24 дБм \\
+Число секторов на одной BS & 3 \\
+Коэффициент усиления антенны BS & 21 дБи \\
+Выигрыш от MIMO 2x2 & 3 дБ \\
+Запас на проникновение сквозь стены & 15 дБ \\
+Запас на интерференцию & 1 дБ \\
+Диапазон частот & 1,8 ГГц \\
+Полоса частот UL / DL & 10 МГц / 20 МГц \\
+Дуплекс & FDD \\
+Коэффициент шума приёмника BS & 2,4 дБ \\
+Коэффициент шума приёмника UE & 6 дБ \\
+Требуемое SINR для UL / DL & 4 дБ / 2 дБ \\
+Территория для макросот & 100 км$^2$ \\
+Территория торговых и бизнес центров (микро- и фемтосоты) & 4 км$^2$ \\
+Базовые станции & с фидерами \\
+\hline
+\end{tabular}
+\end{table}
+
+Задание не даёт некоторых величин, поэтому они выбраны типичными. Потери в фидерном тракте складываются из фидера 2 дБ, малошумящего усилителя 0,4 дБ и джампера 0,5 дБ, то есть $FeederLoss = 2{,}9$ дБ. Допущения по модели:
+
+\begin{itemize}
+  \item высота антенны BS $h_{BS} = 30$ м (нижняя граница диапазона модели Хата);
+  \item высота антенны телефона $h_{ms} = 1{,}5$ м;
+  \item территория 100 км$^2$ считается городом, поэтому поправка на клаттер $L_{clutter} = 0$;
+  \item для Walfish-Ikegami: высота крыш $h = 20$ м, ширина улицы $w = 20$ м, расстояние между зданиями $b = 50$ м, угол $\varphi = 45^\circ$.
+\end{itemize}
+
+Расчёты выполнены на языке Python в ноутбуке \texttt{main.ipynb} с библиотеками NumPy, Matplotlib и icecream.
+
+\begin{lstlisting}[language=Python, caption={Исходные данные и допущения}]
+tx_bs_dbm = 46                  # мощность передатчика BS, дБм
+tx_ue_dbm = 24                  # мощность передатчика UE, дБм
+sectors = 3                     # секторов на одной BS
+ant_gain_bs_dbi = 21            # усиление антенны BS, дБи
+mimo_gain_db = 3                # выигрыш от MIMO 2x2, дБ
+feeder_db = 2 + 0.4 + 0.5       # фидер 2 дБ, МШУ 0,4 дБ, джампер 0,5 дБ
+penetration_db = 15             # запас на проникновение сквозь стены, дБ
+interference_db = 1             # запас на интерференцию, дБ
+freq_mhz = 1800                 # несущая частота, МГц
+bw_ul_hz = 10e6                 # полоса UL, Гц
+bw_dl_hz = 20e6                 # полоса DL, Гц
+nf_bs_db = 2.4                  # коэффициент шума приёмника BS, дБ
+nf_ue_db = 6                    # коэффициент шума приёмника UE, дБ
+sinr_ul_db = 4                  # требуемое SINR для UL, дБ
+sinr_dl_db = 2                  # требуемое SINR для DL, дБ
+area_macro_km2 = 100            # территория под макросоты, км2
+area_micro_km2 = 4              # торговые и бизнес центры под микро- и фемтосоты, км2
+
+h_bs_m = 30                     # высота антенны BS, м
+h_ms_m = 1.5                    # высота антенны телефона, м
+h_roof_m = 20                   # средняя высота крыш, м (для Walfish-Ikegami)
+street_w_m = 20                 # ширина улицы, м
+building_b_m = 50               # расстояние между зданиями, м
+phi_deg = 45                    # угол между направлением сигнала и улицей, градусы
+\end{lstlisting}
+
+\section{Ход работы}
+
+\subsection{Задание 1. Бюджет восходящего канала (UL)}
+
+Чувствительность приёмника базовой станции и максимально допустимые потери считаем по формулам из раздела 1.2.3.
+
+\begin{lstlisting}[language=Python, caption={Бюджет восходящего канала}]
+def thermal_noise_dbm(bw_hz: float) -> float:
+    return -174 + 10 * math.log10(bw_hz)
+
+
+def rx_sens_dbm(nf_db: float, bw_hz: float, sinr_db: float) -> float:
+    return nf_db + thermal_noise_dbm(bw_hz) + sinr_db
+
+rx_sens_bs = rx_sens_dbm(nf_bs_db, bw_ul_hz, sinr_ul_db)
+
+mapl_ul = (
+    tx_ue_dbm
+    - feeder_db
+    + ant_gain_bs_dbi
+    + mimo_gain_db
+    - interference_db
+    - penetration_db
+    - rx_sens_bs
+)
+\end{lstlisting}
+
+\begin{lstlisting}[language={}, numbers=none, backgroundcolor=\color{white}, caption={Результат выполнения: бюджет восходящего канала}]
+ic| thermal_noise_dbm(bw_ul_hz): -104.0
+ic| rx_sens_bs: -97.6
+ic| mapl_ul: 126.7
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\caption{Бюджет восходящего канала UL}
+\label{tab:ul}
+\begin{tabular}{|p{10cm}|p{3cm}|}
+\hline
+Составляющая & Значение, дБ / дБм \\
+\hline
+Мощность передатчика UE & 24 \\
+Потери в фидере, МШУ и джампере & $-2{,}9$ \\
+Усиление антенны BS & $+21$ \\
+Выигрыш от MIMO & $+3$ \\
+Запас на интерференцию & $-1$ \\
+Запас на проникновение & $-15$ \\
+Чувствительность BS & $-97{,}6$ \\
+\hline
+Максимально допустимые потери $MAPL_{UL}$ & $126{,}7$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Вывод}
+
+Тепловой шум в полосе 10 МГц равен $-104$ дБм, чувствительность приёмника BS равна $-97{,}6$ дБм. Допустимые потери в восходящем канале составили $MAPL_{UL} = 126{,}7$ дБ.
+
+\subsection{Задание 2. Бюджет нисходящего канала (DL)}
+
+В нисходящем канале приёмником является телефон, поэтому чувствительность считаем по его шуму и полосе 20 МГц.
+
+\begin{lstlisting}[language=Python, caption={Бюджет нисходящего канала}]
+rx_sens_ue = rx_sens_dbm(nf_ue_db, bw_dl_hz, sinr_dl_db)
+
+mapl_dl = (
+    tx_bs_dbm
+    - feeder_db
+    + ant_gain_bs_dbi
+    + mimo_gain_db
+    - interference_db
+    - penetration_db
+    - rx_sens_ue
+)
+\end{lstlisting}
+
+\begin{lstlisting}[language={}, numbers=none, backgroundcolor=\color{white}, caption={Результат выполнения: бюджет нисходящего канала}]
+ic| thermal_noise_dbm(bw_dl_hz): -100.99
+ic| rx_sens_ue: -92.99
+ic| mapl_dl: 144.09
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\caption{Бюджет нисходящего канала DL}
+\label{tab:dl}
+\begin{tabular}{|p{10cm}|p{3cm}|}
+\hline
+Составляющая & Значение, дБ / дБм \\
+\hline
+Мощность передатчика BS & 46 \\
+Потери в фидере, МШУ и джампере & $-2{,}9$ \\
+Усиление антенны BS & $+21$ \\
+Выигрыш от MIMO & $+3$ \\
+Запас на интерференцию & $-1$ \\
+Запас на проникновение & $-15$ \\
+Чувствительность UE & $-92{,}99$ \\
+\hline
+Максимально допустимые потери $MAPL_{DL}$ & $144{,}09$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Вывод}
+
+Чувствительность телефона равна $-92{,}99$ дБм, допустимые потери в нисходящем канале $MAPL_{DL} = 144{,}09$ дБ. Это на $17{,}4$ дБ больше, чем в восходящем канале. Значит, восходящий канал слабее, и именно он будет ограничивать радиус соты.
+
+\subsection{Задание 3. Модели распространения сигнала}
+
+Строим потери по трём моделям на частоте 1,8 ГГц. На том же графике проведены линии $MAPL_{UL}$ и $MAPL_{DL}$.
+
+\begin{lstlisting}[language=Python, caption={Модели распространения сигнала}]
+def pl_uminlos(d_km):
+    f_ghz = freq_mhz / 1000
+    d_m = np.asarray(d_km) * 1000
+    return 26 * np.log10(f_ghz) + 22.7 + 36.7 * np.log10(d_m)
+
+
+def a_mobile(h_ms: float) -> float:
+    # поправка на высоту антенны телефона для большого города (U)
+    return 3.2 * np.log10(11.75 * h_ms) ** 2 - 4.97
+
+
+def pl_cost231_hata(d_km):
+    s = 44.9 - 6.55 * np.log10(h_bs_m)
+    return (
+        46.3
+        + 33.9 * np.log10(freq_mhz)
+        - 13.82 * np.log10(h_bs_m)
+        - a_mobile(h_ms_m)
+        + s * np.log10(d_km)
+    )
+\end{lstlisting}
+
+Функция \texttt{pl\_walfish\_ikegami} в ноутбуке реализует формулы для зоны без прямой видимости, полный код приведён в \texttt{main.ipynb}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{c12_0.png}
+\caption{Потери радиосигнала от расстояния по трём моделям, $f = 1{,}8$ ГГц}
+\label{fig:c12_0}
+\end{figure}
+
+\subsubsection{Вывод}
+
+До расстояния около 0,5 км все три модели дают близкие потери. Дальше кривые расходятся: UMiNLOS растёт быстрее остальных, COST231-Hata и Walfish-Ikegami идут ближе друг к другу. Для территории 100 км$^2$ нужна модель макросот, поэтому выбрана COST231-Hata. Для территории 4 км$^2$ торговых центров выбрана UMiNLOS, она создана для микро- и фемтосот.
+
+\subsection{Задание 4. Радиус соты и количество базовых станций}
+
+Радиус находим по пересечению кривой модели с линией MAPL. Для UL и DL считаем отдельно, при проектировании берём меньший радиус. Площадь станции $S = 1{,}95 R^2$, количество станций равно территории, делённой на $S$, с округлением вверх.
+
+\begin{lstlisting}[language=Python, caption={Радиус соты и число станций}]
+def find_radius_km(pl_func, mapl_db: float) -> float:
+    d = np.linspace(0.03, 5, 500001)
+    return d[pl_func(d) <= mapl_db].max()
+
+
+SECTOR_COEF = {3: 1.95}  # S = k * R^2 для трёхсекторной BS
+
+
+def site_area_km2(radius_km: float) -> float:
+    return SECTOR_COEF[sectors] * radius_km ** 2
+
+
+def sites_needed(territory_km2: float, radius_km: float) -> int:
+    return math.ceil(territory_km2 / site_area_km2(radius_km))
+\end{lstlisting}
+
+\subsubsection{Макросоты, территория 100 км$^2$}
+
+\begin{lstlisting}[language={}, numbers=none, backgroundcolor=\color{white}, caption={Результат выполнения: макросоты}]
+ic| R_ul_macro: 0.536 км
+ic| R_dl_macro: 1.670 км
+ic| R_macro: 0.536 км
+ic| site_area_km2(R_macro): 0.560 км2
+ic| sites_needed(100, R_macro): 179
+\end{lstlisting}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{c21_0.png}
+\caption{Определение радиуса макросоты по UL и DL}
+\label{fig:c21_0}
+\end{figure}
+
+\subsubsection{Микро- и фемтосоты, территория 4 км$^2$}
+
+\begin{lstlisting}[language={}, numbers=none, backgroundcolor=\color{white}, caption={Результат выполнения: микросоты}]
+ic| R_ul_micro: 0.450 км
+ic| R_dl_micro: 1.339 км
+ic| R_micro: 0.450 км
+ic| site_area_km2(R_micro): 0.394 км2
+ic| sites_needed(4, R_micro): 11
+\end{lstlisting}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{c21_1.png}
+\caption{Определение радиуса микросоты по UL и DL}
+\label{fig:c21_1}
+\end{figure}
+
+\subsubsection{Сравнение трёх моделей}
+
+В таблице \ref{tab:models} показаны радиусы и число станций на территорию 100 км$^2$ для каждой модели.
+
+\begin{table}[H]
+\centering
+\caption{Радиусы соты и число станций для трёх моделей}
+\label{tab:models}
+\begin{tabular}{|p{4.5cm}|p{3cm}|p{3cm}|p{3.5cm}|}
+\hline
+Модель & $R_{UL}$, км & $R_{DL}$, км & Станций на 100 км$^2$ \\
+\hline
+UMiNLOS & 0,450 & 1,339 & 254 \\
+COST231-Hata & 0,536 & 1,670 & 179 \\
+Walfish-Ikegami & 0,508 & 1,457 & 199 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Вывод}
+
+Для макросот радиус соты равен 0,54 км, площадь одной станции 0,56 км$^2$, на 100 км$^2$ нужно 179 станций. Для микросот радиус равен 0,45 км, площадь одной станции 0,39 км$^2$, на 4 км$^2$ нужно 11 станций. Во всех случаях радиус ограничивает восходящий канал.
+
+\section{Ответы на контрольные вопросы}
+
+\textbf{1) Какие модели распространения сигналов используются для расчёта радиопокрытия сетей мобильной связи?}
+
+В работе использованы UMiNLOS (для микро- и фемтосот), COST231-Hata (для макросот) и Walfish-Ikegami (для городской застройки). Также существует модель свободного пространства, но для планирования сети её не используют, потому что она не учитывает застройку.
+
+\textbf{2) Какие основные составляющие бюджета восходящего (UL) и нисходящего (DL) каналов в радиосетях?}
+
+Мощность передатчика, потери в фидере, усиление антенны, выигрыш от MIMO, запас на интерференцию, запас на проникновение сквозь стены и чувствительность приёмника. Отличаются передатчик и приёмник: в UL передатчик это телефон, в DL базовая станция.
+
+\textbf{3) Чем отличается чувствительность приёмника базовой станции и пользовательского терминала UE?}
+
+Чувствительность зависит от коэффициента шума, полосы и требуемого SINR. У BS коэффициент шума 2,4 дБ, полоса 10 МГц и SINR 4 дБ, поэтому её чувствительность равна $-97{,}6$ дБм. У UE коэффициент шума 6 дБ, полоса 20 МГц и SINR 2 дБ, поэтому её чувствительность равна $-92{,}99$ дБм.
+
+\textbf{4) Что такое тепловой шум и как он определяется?}
+
+Тепловой шум возникает из-за теплового движения электронов в приёмнике. Его уровень на 1 Гц полосы при температуре 20 °C равен $-174$ дБм. Для полосы BW он считается по формуле $ThermalNoise = -174 + 10 \log_{10}(BW)$. Для полосы 10 МГц получается $-104$ дБм.
+
+\textbf{5) Что ограничивает радиус соты мобильных сетей в нисходящем и восходящем каналах?}
+
+Радиус ограничивает тот канал, в котором допустимые потери меньше. В нашем расчёте это восходящий канал: $MAPL_{UL} = 126{,}7$ дБ, он даёт радиус 0,54 км, а нисходящий даёт 1,67 км. Слабым местом оказалась мощность телефона, которая меньше мощности базовой станции почти на 22 дБ.
+
+\textbf{6) Из чего состоят потери сигнала в антенно-фидерном тракте базовой станции BS?}
+
+Из потерь в фидере (2 дБ), в малошумящем усилителе (0,4 дБ) и в джампере между приёмопередатчиком и антенной (0,5 дБ). Всего $2{,}9$ дБ. Если станция без фидера, остаются только потери в джампере.
+
+\section{Вывод}
+
+В работе рассчитаны бюджеты восходящего и нисходящего каналов. Максимально допустимые потери составили $MAPL_{UL} = 126{,}7$ дБ и $MAPL_{DL} = 144{,}1$ дБ. Восходящий канал ограничивает соту, потому что мощность телефона значительно меньше мощности базовой станции.
+
+Сравнение трёх моделей показало, что до 0,5 км они дают почти одинаковые потери, дальше расходятся. Для макросот выбрана COST231-Hata. При заданных условиях радиус соты в UL равен 0,54 км, и одна трёхсекторная станция покрывает 0,56 км$^2$. Для территории 100 км$^2$ нужно 179 станций.
+
+Для торговых и бизнес центров выбрана модель UMiNLOS. Радиус соты в UL равен 0,45 км, площадь станции 0,39 км$^2$, для 4 км$^2$ нужно 11 станций.
+
+В расчёте есть допущения: высота антенны BS, параметры застройки и тип города заданы типичными значениями, так как в задании их нет. Поэтому результат стоит проверить на реальных данных местности.
+
+Также в методичке в формуле (2.7) для коэффициента $s$ стоит $\log_{10}(f)$. В стандартной модели COST231-Hata там $\log_{10}(h_{BS})$, поэтому в расчёте использована стандартная формула. По той же причине поправка $L_{ori}$ для Walfish-Ikegami взята в стандартном виде $2{,}5 + 0{,}075(\varphi - 35)$.
+
+\section{Ссылка на репозиторий с кодом}
+
+Исходный код работы доступен в репозитории: \url{https://github.com/Emeteil/mobile-communications-basics}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.4\textwidth]{qr_repo.png}
+\caption{QR-код со ссылкой на репозиторий с кодом}
+\label{fig:qr_repo}
+\end{figure}
+
+\end{document}
