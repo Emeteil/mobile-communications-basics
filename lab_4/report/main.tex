@@ -1,0 +1,452 @@
+\documentclass[a4paper,14pt,oneside,openany]{memoir}
+
+\usepackage[left=30mm, right=15mm, top=20mm, bottom=20mm]{geometry}
+\pagestyle{plain}
+\parindent=1.25cm
+\usepackage{indentfirst}
+
+\usepackage{polyglossia}
+\setdefaultlanguage[indentfirst=true,forceheadingpunctuation=false]{russian}
+\setotherlanguages{english}
+
+\IfFontExistsTF{Times New Roman}
+{\setmainfont{Times New Roman}
+\newfontfamily\cyrillicfont{Times New Roman}[Script=Cyrillic]}
+{\setmainfont[Script=Cyrillic]{FreeSerif}}
+
+\IfFontExistsTF{Courier New}
+{\setmonofont{Courier New}
+\newfontfamily\cyrillicfonttt{Courier New}[Script=Cyrillic]}
+{\setmonofont[Script=Cyrillic]{FreeMono}}
+
+\IfFontExistsTF{Arial}
+{\setsansfont{Arial}
+\newfontfamily\cyrillicfontsf{Arial}[Script=Cyrillic]}
+{\setsansfont[Script=Cyrillic]{FreeSans}}
+
+\setsecnumdepth{subsection}
+\renewcommand*{\chapterheadstart}{}
+\renewcommand*{\printchaptername}{}
+\renewcommand*{\chapnumfont}{\normalfont\bfseries}
+\renewcommand*{\afterchapternum}{\hspace{1em}}
+\renewcommand*{\printchaptertitle}{\normalfont\bfseries\centering\MakeUppercase}
+\setbeforesecskip{20pt}
+\setaftersecskip{20pt}
+\setsecheadstyle{\raggedright\normalfont\bfseries}
+\setbeforesubsecskip{20pt}
+\setaftersubsecskip{20pt}
+\setsubsecheadstyle{\raggedright\normalfont\bfseries}
+\setbeforesubsubsecskip{14pt}
+\setaftersubsubsecskip{10pt}
+\setsubsubsecheadstyle{\raggedright\normalfont\bfseries}
+
+\addto\captionsrussian{\renewcommand\contentsname{Содержание}}
+\setrmarg{2.55em plus1fil}
+\renewcommand{\aftertoctitle}{\afterchaptertitle \vspace{-\cftbeforechapterskip}}
+\renewcommand*{\cftchapternumwidth}{1.5em}
+\renewcommand*{\cftchapterfont}{\normalfont\MakeUppercase}
+\renewcommand*{\cftchapterpagefont}{\normalfont}
+\renewcommand*{\cftchapterdotsep}{\cftdotsep}
+\renewcommand*{\cftdotsep}{1}
+\renewcommand*{\cftchapterleader}{\cftdotfill{\cftchapterdotsep}}
+\maxtocdepth{subsection}
+
+\tolerance 1414
+\hbadness 1414
+\emergencystretch 1.5em
+\hfuzz 0.3pt
+\vfuzz \hfuzz
+\clubpenalty=10000
+\widowpenalty=10000
+\brokenpenalty=4991
+
+\makeatletter
+    \def\russian@Alph#1{\ifcase#1\or
+       А\or Б\or В\or Г\or Д\or Е\or Ж\or
+       И\or К\or Л\or М\or Н\or
+       П\or Р\or С\or Т\or У\or Ф\or Х\or
+       Ц\or Ш\or Щ\or Э\or Ю\or Я\else\xpg@ill@value{#1}{russian@Alph}\fi}
+    \def\russian@alph#1{\ifcase#1\or
+       а\or б\or в\or г\or д\or е\or ж\or
+       и\or к\or л\or м\or н\or
+       п\or р\or с\or т\or у\or ф\or х\or
+       ц\or ш\or щ\or э\or ю\or я\else\xpg@ill@value{#1}{russian@alph}\fi}
+\makeatother
+
+\usepackage{graphicx, caption, subcaption}
+\graphicspath{{images/}}
+\captionsetup[figure]{font=small, width=\textwidth, name=Рисунок, justification=centering}
+\captionsetup[subfigure]{font=small}
+\captionsetup[table]{singlelinecheck=false,font=small,width=\textwidth,justification=centering,position=bottom}
+\captiondelim{ - }
+\setkeys{Gin}{width=\textwidth}
+\renewcommand{\thesubfigure}{\asbuk{subfigure}}
+\usepackage[section]{placeins}
+\usepackage{float}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linktoc=all,
+    linktocpage=true,
+    linkcolor=red,
+    citecolor=red,
+    urlcolor=red
+}
+
+\usepackage{enumitem}
+\renewcommand*{\labelitemi}{\normalfont{-}}
+\makeatletter
+    \AddEnumerateCounter{\asbuk}{\russian@alph}
+\makeatother
+\renewcommand{\labelenumii}{\asbuk{enumii})}
+\renewcommand{\labelenumiii}{\arabic{enumiii})}
+\setlist{noitemsep, leftmargin=*}
+\setlist[1]{labelindent=\parindent}
+\setlist[2]{leftmargin=\parindent}
+\setlist[3]{leftmargin=\parindent}
+
+\counterwithout{figure}{chapter}
+\counterwithout{equation}{chapter}
+\counterwithout{table}{chapter}
+
+\usepackage{longtable,ltcaption}
+\usepackage{multirow,makecell}
+\usepackage{booktabs}
+\usepackage{soulutf8}
+\usepackage{icomma}
+\usepackage{hyphenat}
+\usepackage{textcomp}
+\usepackage{amsmath}
+
+\usepackage{listings}
+\usepackage{xcolor}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+  backgroundcolor=\color{backcolour},
+  commentstyle=\color{codegreen},
+  keywordstyle=\color{magenta},
+  numberstyle=\tiny\color{codegray},
+  stringstyle=\color{codepurple},
+  basicstyle=\ttfamily\footnotesize,
+  breakatwhitespace=false,
+  breaklines=true,
+  captionpos=b,
+  keepspaces=true,
+  numbers=left,
+  numbersep=5pt,
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  tabsize=4,
+  frame=single,
+  literate=%
+    {а}{{а}}1 {б}{{б}}1 {в}{{в}}1 {г}{{г}}1 {д}{{д}}1
+    {е}{{е}}1 {ё}{{ё}}1 {ж}{{ж}}1 {з}{{з}}1 {и}{{и}}1
+    {й}{{й}}1 {к}{{к}}1 {л}{{л}}1 {м}{{м}}1 {н}{{н}}1
+    {о}{{о}}1 {п}{{п}}1 {р}{{р}}1 {с}{{с}}1 {т}{{т}}1
+    {у}{{у}}1 {ф}{{ф}}1 {х}{{х}}1 {ц}{{ц}}1 {ч}{{ч}}1
+    {ш}{{ш}}1 {щ}{{щ}}1 {ъ}{{ъ}}1 {ы}{{ы}}1
+    {ь}{{ь}}1 {э}{{э}}1 {ю}{{ю}}1 {я}{{я}}1
+    {А}{{А}}1 {Б}{{Б}}1 {В}{{В}}1 {Г}{{Г}}1 {Д}{{Д}}1
+    {Е}{{Е}}1 {Ё}{{Ё}}1 {Ж}{{Ж}}1 {З}{{З}}1 {И}{{И}}1
+    {Й}{{Й}}1 {К}{{К}}1 {Л}{{Л}}1 {М}{{М}}1 {Н}{{Н}}1
+    {О}{{О}}1 {П}{{П}}1 {Р}{{Р}}1 {С}{{С}}1 {Т}{{Т}}1
+    {У}{{У}}1 {Ф}{{Ф}}1 {Х}{{Х}}1 {Ц}{{Ц}}1 {Ч}{{Ч}}1
+    {Ш}{{Ш}}1 {Щ}{{Щ}}1 {Ъ}{{Ъ}}1 {Ы}{{Ы}}1
+    {Ь}{{Ь}}1 {Э}{{Э}}1 {Ю}{{Ю}}1 {Я}{{Я}}1
+    {×}{{$\times$}}1
+}
+\lstset{style=mystyle}
+\renewcommand{\lstlistingname}{Листинг}
+\DeclareCaptionLabelSeparator{dash}{ - }
+\captionsetup[lstlisting]{singlelinecheck=false,font=small,justification=centering,labelsep=dash}
+
+\newfontfamily\logfont{Courier New}[Scale=0.9]
+\begin{document}
+\thispagestyle{empty}
+
+\begin{center}
+    МИНИСТЕРСТВО ЦИФРОВОГО РАЗВИТИЯ, СВЯЗИ И МАССОВЫХ КОММУНИКАЦИЙ \\ РОССИЙСКОЙ ФЕДЕРАЦИИ
+
+    \vspace{20pt}
+
+    Федеральное государственное бюджетное образовательное учреждение \\ высшего образования \\
+    «Сибирский государственный университет телекоммуникаций и информатики»
+
+    \vspace{20pt}
+
+    Кафедра телекоммуникационных систем и вычислительных средств \\ (ТС и ВС)
+\end{center}
+
+\vfill
+
+\begin{center}
+    ОТЧЁТ \\
+    о практической работе №4 \\
+    по дисциплине \\
+    \textit{«Основы систем мобильной связи»}
+
+    \vspace{20pt}
+
+    по теме: \\
+    \uppercase{Изучение корреляционных свойств последовательностей, используемых для синхронизации в сетях мобильной связи}
+\end{center}
+
+\vfill
+
+    \noindent Студент: \\
+    \textit{Группа ИКС-433 \hfill Воробьёв Д. А.}
+
+    \vspace{20pt}
+
+    \noindent Преподаватель: \\
+    \textit{заведующий кафедрой \hfill Дроздова В. Г.}
+
+\vfill
+
+\begin{center}
+    Новосибирск 2026 г.
+\end{center}
+
+\newpage
+\setcounter{page}{2}
+\OnehalfSpacing*
+
+\tableofcontents*
+
+
+\chapter{Практическая работа №4. Изучение корреляционных свойств последовательностей, используемых для синхронизации в сетях мобильной связи}
+\label{ch:lab4}
+
+\section{Цель и задачи работы}
+
+Цель работы — изучить корреляционные свойства псевдослучайных двоичных последовательностей и их применение для синхронизации приёмника и передатчика в сетях мобильной связи.
+
+\begin{enumerate}
+  \item Сформировать две последовательности по схеме Голда на языке C и вывести их в терминал.
+  \item Рассчитать циклическую автокорреляцию первой последовательности и взаимную корреляцию двух последовательностей. Проверить баланс, распределение длин серий и боковые уровни автокорреляции.
+  \item Повторить расчёт в MATLAB с функциями \texttt{autocorr} и \texttt{xcorr}, построить графики и сравнить результаты.
+\end{enumerate}
+
+\section{Краткие теоретические сведения}
+
+\subsection{Псевдослучайные последовательности}
+
+Двоичная PN-последовательность задаётся детерминированно и воспроизводится по известному начальному состоянию. Для её формирования можно использовать линейный регистр сдвига с обратной связью. На каждом такте считывается последний разряд, биты сдвигаются вправо, а в первый разряд поступает XOR выбранных разрядов. Максимальная длина периода для $m$ разрядов равна $2^m-1$ и достигается при примитивном полиноме и ненулевом начальном состоянии. Классическое семейство кодов Голда строят из предпочтительной пары $m$-последовательностей одинаковой длины, складывая по модулю 2 одну последовательность и циклические сдвиги другой.
+
+\subsection{Корреляция при циклическом сдвиге}
+
+Биты $g,h$ переводим в значения $a=2g-1$, $b=2h-1$. При циклическом сдвиге второй последовательности вправо на $k$ нормированная корреляция равна
+\begin{equation}
+  R_{ab}(k)=\frac{1}{N}\sum_{i=0}^{N-1}a_i b_{(i-k)\bmod N}
+          =\frac{n_{\text{совп}}-n_{\text{разл}}}{N}.
+  \label{eq:circ}
+\end{equation}
+В формуле (4.3) методички указано число различий. В примере сразу после неё из числа совпадений вычитают число различий. В расчёте используется эта разность. При $b=a$ получаем АКФ, при $b\ne a$ для рассматриваемой пары — ВКФ. Правый сдвиг на $N$ позиций возвращает исходный блок. В задаче синхронизации положение корреляционного пика указывает на задержку, при которой отсчёты сигнала совпадают с местной копией синхрослова.
+
+\clearpage
+\section{Исходные данные}
+
+Номер группы ИКС-433 равен 433 и является нечётным. Поэтому по методичке выбираем схему на рисунке 4.5 (рисунок~\ref{fig:scheme} в отчёте). Пятый по списку в журнале, следовательно, по методичке $x=5$ и $y=x+7=12$. Начальные состояния регистров $X$ и $Y$ в первом опыте равны соответственно 00101 и 01100. Нули и единицы над разрядами на схеме показаны для примера из методички. Во втором опыте по заданию $x=5+1=6$ и $y=12-5=7$. Число разрядов $m=5$, длина формируемого блока $N=31$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.89\textwidth]{scheme.png}
+\caption{Схема генерации последовательности Голда для нечётной группы (рисунок 4.5 методички)}
+\label{fig:scheme}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Блок & $x$ & $x_1\ldots x_5$ & $y$ & $y_1\ldots y_5$\\ \hline
+Первый & 5 & 00101 & 12 & 01100\\ \hline
+Второй & 6 & 00110 & 7 & 00111\\ \hline
+\end{tabular}
+\caption{Начальные состояния регистров}
+\end{table}
+
+\section{Ход работы}
+
+\subsection{Задание 1. Генерация последовательностей на C}
+
+Программа на C собрана GCC из \texttt{main.c} и \texttt{bit\_sequence.c}. Тип \texttt{BitSequence} объявлен в \texttt{bit\_sequence.h}.
+
+В \texttt{bit\_sequence.c} биты упакованы от старшего к младшему, поэтому начальное пятибитное состояние и маска сдвигаются влево на три разряда перед записью в байт. Маски \texttt{00011} и \texttt{01001} задают $x_4\oplus x_5$ и $y_2\oplus y_5$. Функция \texttt{register\_step} снимает выходной бит из пятого разряда до обновления регистра. \texttt{generate\_sequence} делает 31 такт на копии состояния, а \texttt{generate\_gold} складывает выходы регистров по модулю 2.
+
+\begin{lstlisting}[language={},numbers=none,backgroundcolor=\color{white},caption={Выходные последовательности программы на C}]
+Gold sequence:
+1001001111001011111010110000010
+Gold sequence 2:
+1000001111101100100011011110110
+\end{lstlisting}
+
+\subsection{Задание 2. Циклические корреляции на C}
+
+Функция \texttt{bitseq\_rotate\_right} переносит последний бит на первую позицию после обычного правого сдвига. Для АКФ вращается копия первого блока, для ВКФ — копия второго. \texttt{bitseq\_correlation} прибавляет $+1$ при совпадении и $-1$ при различии, затем делит сумму на 31. Обе таблицы содержат все биты сдвинутой копии и корреляцию на сдвигах от 0 до 31. Например, для АКФ на $k=1$ получаем 15 совпадений и 16 различий, то есть $-1/31$. Полные таблицы приведены в приложении~\ref{app:c}.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+Сдвиг $k$ & АКФ первого блока & ВКФ блоков\\ \hline
+0 & \texttt{1.000000} & \texttt{0.161290}\\ \hline
+1 & \texttt{-0.032258} & \texttt{-0.225806}\\ \hline
+4 & \texttt{-0.290323} & \texttt{-0.354839}\\ \hline
+8 & \texttt{0.225806} & \texttt{0.290323}\\ \hline
+10 & \texttt{-0.419355} & \texttt{0.161290}\\ \hline
+31 & \texttt{1.000000} & \texttt{0.161290}\\ \hline
+\end{tabular}
+\caption{Результаты корреляционного расчёта на C}
+\end{table}
+
+\subsection{Задание 3. Проверка свойств последовательностей}
+
+\begin{table}[H]
+\small
+\centering
+\begin{tabular}{|p{4.1cm}|p{5.5cm}|p{5.5cm}|}
+\hline
+Свойство & Блок 1 & Блок 2\\ \hline
+Баланс &
+Нули: 15, единицы: 16.\newline Разность: 1. \textbf{Выполняется.} &
+Нули: 14, единицы: 17.\newline Разность: 3. \textbf{Не выполняется.}\\ \hline
+Распределение серий\newline (длины 1–5) &
+Всего: 16.\newline Факт: \texttt{9, 4, 0, 1, 2}.\newline Ожидалось: \texttt{8.00, 4.00, 2.00, 1.00, 0.50}.\newline \textbf{Не выполняется.} &
+Всего: 14.\newline Факт: \texttt{6, 4, 1, 1, 2}.\newline Ожидалось: \texttt{7.00, 3.50, 1.75, 0.88, 0.44}.\newline \textbf{Не выполняется.}\\ \hline
+Автокорреляция &
+Пик: \texttt{1.000000}.\newline Макс. боковой уровень по модулю: \texttt{0.419355}.\newline Порог: \texttt{0.290323}.\newline \textbf{Не выполняется.} &
+Пик: \texttt{1.000000}.\newline Макс. боковой уровень по модулю: \texttt{0.354839}.\newline Порог: \texttt{0.290323}.\newline \textbf{Не выполняется.}\\ \hline
+\end{tabular}
+\caption{Проверка баланса, серий и автокорреляции}
+\end{table}
+
+
+\subsection{Задание 4. Автокорреляция и взаимная корреляция в MATLAB}
+
+\subsubsection{Расчёт без компенсации}
+
+Формирование блоков в \texttt{main.m} повторяет схему на C. По умолчанию параметр \texttt{shift\_and\_normalize} выключен. Затем подаются массивы $a$ и $b$ со значениями $-1$ и $+1$. В MATLAB R2025b функция \texttt{autocorr} вычитает среднее и для ряда без пропусков вычисляет линейную корреляционную сумму через БПФ с дополнением нулями. После обратного преобразования остаются неотрицательные лаги, а нормировка выполняется делением на сумму квадратов центрированных отсчётов, то есть на корреляционную сумму при нулевом лаге. При \texttt{NumLags = N-1} лаги составляют $0,\ldots,30$.
+
+Обозначим $\mu=\operatorname{mean}(a)$, $u_i=a_i-\mu$, $\sigma^2=\operatorname{var}(a,1)$. Для первого блока $\mu=1/31$ и $\sigma^2=1-1/31^2$. На лаге $k$ функция возвращает
+\begin{equation}
+ A(k)=\frac{\sum_{i=k}^{N-1}u_i u_{i-k}}{N\sigma^2}.
+\end{equation}
+В числителе имеется $N-k$ пар. Отсчёты за границей блока в сумму не возвращаются, поэтому такая АКФ отличается от расчёта с кольцевым сдвигом и по составу пар, и по центрированию.
+
+Функция \texttt{xcorr(a,b,'coeff')} средние не вычитает. Код вычисляет линейную сумму $L(k)$, где $L(k)=\sum_i a_i b_{i-k}$ по парам внутри обоих массивов. Нормировка выполняется на $\sqrt{\sum_i a_i^2\sum_i b_i^2}=31$, и делитель остаётся тем же для всех лагов от $-30$ до $30$. Положительный лаг отвечает правому сдвигу второго блока относительно первого. Например, при $k=4$ линейная ВКФ равна приблизительно $-0{,}2258$, а кольцевая — $-0{,}3548$.
+
+\subsubsection{Расчёт с компенсацией}
+
+В режиме \texttt{true} к основной сумме на лаге $k$ прибавляется недостающая часть для $1\le k<N$. У АКФ эта часть равна сумме на лаге $N-k$, так как автокорреляционная сумма симметрична по лагу. У ВКФ та же часть берётся со знаком лага $k-N$, поскольку порядок $a,b$ сохраняется. При полном циклическом перекрытии обе суммы центрированных отсчётов равны нулю. Поэтому для перехода от центрированных произведений к исходным надо умножить сумму нормированных АКФ на $\sigma^2$ и прибавить $\mu^2$:
+\begin{align}
+ R_{aa}(k)&=\big[A(k)+A(N-k)\big]\sigma^2+\mu^2,\\
+ R_{ab}(k)&=\big[L(k)+L(k-N)\big]/N.
+\end{align}
+
+\begin{lstlisting}[language=Matlab,caption={Компенсация в MATLAB}]
+acf = [1, ...
+    (acf(2:N) + acf(N:-1:2)) * var(a, 1) + mean(a)^2, ...
+    1];
+acf_lags = 0:N;
+ccf = [ccf(N), ...
+    ccf(N+1:end) + ccf(1:N-1), ...
+    ccf(N)];
+ccf_lags = 0:N;
+\end{lstlisting}
+
+В массивах MATLAB индекс начинается с 1. У исходной АКФ индекс 1 соответствует лагу 0, пара диапазонов \texttt{2:N} и \texttt{N:-1:2} сопоставляет лаги $k$ и $N-k$. У исходной ВКФ индекс $N$ соответствует нулевому лагу, а диапазоны \texttt{N+1:end} и \texttt{1:N-1} дают $k$ и $k-N$. Нулевой лаг ВКФ копируется в конец, так как сдвиг 31 даёт ту же пару блоков. Для АКФ в начало и конец ставится 1. Например, для ВКФ на $k=4$ складываются значения на лагах 4 и $-27$: $-7/31-4/31=-11/31$.
+
+\subsubsection{Вывод}
+
+После компенсации результаты для всех 32 лагов АКФ и всех 32 лагов ВКФ согласуются с таблицами C с точностью их округления (максимальная разность $4{,}52\cdot10^{-7}$). Без компенсации разные перекрытия и центрирование АКФ приводят к численным различиям. Нулевой лаг ВКФ одинаков в обоих режимах, потому что на нём уже участвуют все 31 пары.
+
+\subsection{Задание 5. Сравнение графиков автокорреляции}
+
+Графики строятся командой \texttt{stem(acf\_lags,acf)}. По горизонтали отложен лаг в отсчётах, по вертикали — нормированная АКФ первого блока.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{shift_and_normalize_false.png}
+\caption{Автокорреляция первого блока без компенсации циклического сдвига}
+\label{fig:false}
+\end{figure}
+
+На рисунке~\ref{fig:false} единичный пик есть при нулевом лаге, а вычисленные лаги заканчиваются на 30. Наибольший модуль бокового уровня равен $0{,}2941$ при лаге 10, где АКФ отрицательна. Например, значения при лагах 10 и 21 различаются ($-0{,}2941$ и $-0{,}1267$), так как сравниваются линейные перекрытия разной длины.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{shift_and_normalize_true.png}
+\caption{Автокорреляция первого блока с компенсацией циклического сдвига}
+\label{fig:true}
+\end{figure}
+
+На рисунке~\ref{fig:true} единичный пик повторяется на лаге 31, а боковые отсчёты симметричны: $R_{aa}(k)=R_{aa}(31-k)$. На лагах 10, 13, 18 и 21 получен минимальный уровень $-13/31\approx-0{,}4194$. Пик на 31 относится к повторному совмещению блока, поэтому при оценке боковых уровней он исключён.
+
+\section{Ответы на контрольные вопросы}
+
+\textbf{1) Для чего в мобильных сетях могут использоваться псевдослучайные последовательности?}
+
+Для оценки вероятности битовой ошибки, временной синхронизации и расширения спектра. Для оценки BER сравнивают принятые биты с известной копией. При синхронизации ищут позицию известного сигнала в буфере, а при расширении спектра используют код, чтобы повысить устойчивость к узкополосным помехам.
+
+\textbf{2) Что значит положительная корреляция сигналов?}\nopagebreak[4]
+
+При выбранном сдвиге одноимённые отклонения сигналов дают больший вклад в сумму произведений, чем разноимённые. Для использованных в работе двоичных блоков в представлении $\{-1,+1\}$ это означает, что совпадений больше, чем различий. При полном совпадении одинаковых нормированных блоков корреляция равна 1.
+
+\textbf{3) Что такое корреляционный приём сигналов?}
+
+При корреляционном приёме принятые отсчёты умножают на отсчёты известного опорного сигнала и суммируют по интервалу наблюдения. Для обнаружения результат можно сравнить с порогом, а при выборе между несколькими известными сигналами сравнивают выходы соответствующих корреляторов.
+
+\textbf{4) Как вычисление корреляционных функций помогает синхронизироваться приёмникам и передатчикам в сетях мобильной связи?}
+
+Передатчик посылает известную синхропоследовательность. Приёмник сравнивает буфер с её местной копией на разных задержках. Положение пика указывает, где начинается синхросигнал, и позволяет привязать к этой позиции границы символов, слотов или кадров. Поиск можно проводить последовательно по лагам или проверять несколько задержек параллельно.
+
+\textbf{5) Какими свойствами обладают псевдослучайные битовые последовательности?}
+
+Для хороших PN-последовательностей характерны близкий баланс нулей и единиц, преобладание коротких серий и выраженный пик АКФ при малых боковых уровнях. Для $m$-последовательности длины $2^m-1$ баланс оценивают за полный период. Для семейства, предназначенного для разделения сигналов, важна также малая взаимная корреляция между разными кодами при рабочих сдвигах. Проверки работы показывают, что свойства конкретных блоков нужно оценивать по их фактическим значениям.
+
+\textbf{6) Какие разновидности PN-последовательностей вам известны?}
+
+$m$-последовательности, коды Голда и Касами, коды Баркера. Методичка также приводит коды Уолша–Адамара. Они образуют семейство ортогональных кодов при выровненных по времени блоках.
+
+\section{Вывод}
+
+На C сформированы две последовательности и вычислены их циклические корреляции. В MATLAB рассчитаны корреляции с компенсацией и без неё и построены графики автокорреляции. Для обеих последовательностей проверены баланс, распределение длин серий и боковые уровни автокорреляции.
+
+\section{Ссылка на репозиторий с кодом}
+
+\begin{center}
+{\small\mbox{\url{https://github.com/Emeteil/mobile-communications-basics}}}
+
+\includegraphics[width=0.4\textwidth]{qr_repo.png}
+\end{center}
+
+\appendix
+\SingleSpacing
+\chapter{Консольный вывод программы на C}
+\label{app:c}
+
+\lstinputlisting[language={},numbers=none,backgroundcolor=\color{white},basicstyle=\logfont\fontsize{7.3}{10}\selectfont,columns=fullflexible,breaklines=false,caption={Вывод программы на C с таблицами сдвигов и проверками свойств}]{c-output.txt}
+
+\chapter{Консольный вывод программы в MATLAB}
+
+\lstinputlisting[language={},numbers=none,backgroundcolor=\color{white},basicstyle=\ttfamily\fontsize{8}{9}\selectfont,columns=fullflexible,caption={Вывод программы в MATLAB при выключенной компенсации}]{shift_and_normalize_false.txt}
+
+\clearpage
+\lstinputlisting[language={},numbers=none,backgroundcolor=\color{white},basicstyle=\ttfamily\fontsize{8}{9}\selectfont,columns=fullflexible,caption={Вывод программы в MATLAB при включённой компенсации}]{shift_and_normalize_true.txt}
+
+\chapter{Исходный код программ}
+
+\lstinputlisting[language=Matlab,caption={Полный исходный код main.m}]{../main.m}
+
+\clearpage
+\lstinputlisting[language=C,caption={Полный исходный код main.c}]{../main.c}
+
+\end{document}
