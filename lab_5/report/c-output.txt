@@ -1,0 +1,30 @@
+Generator: 11111011
+CRC length: 7
+
+Data length: 25
+Data:
+0101111111010100010000111
+CRC: 1111011
+Packet length: 32
+Packet without errors:
+Remainder: 0000000
+Error detected: NO
+Packet with bit 0 flipped:
+Remainder: 1101110
+Error detected: YES
+
+Data length: 250
+Data:
+1011010000000001100101001110001111101000101000011101000110010011100101100011011101001111111111111111000111100010011100001001111110101111011100000111011011001011100101011100101111000010010000011100000011011100101110001000101001111101010010111001100010
+CRC: 0101110
+Packet length: 257
+Packet without errors:
+Remainder: 0000000
+Error detected: NO
+Packet with bit 0 flipped:
+Remainder: 0101000
+Error detected: YES
+
+Single-bit errors (bits 0..256):
+Detected: 257
+Not detected: 0

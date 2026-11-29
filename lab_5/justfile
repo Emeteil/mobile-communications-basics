@@ -1,0 +1,5 @@
+build:
+	gcc -std=c17 -Wall -Wextra -Wpedantic -I../lab_4 main.c ../lab_4/bit_sequence.c -o main
+
+run: build
+	./main

@@ -1,0 +1,333 @@
+\documentclass[a4paper,14pt,oneside,openany]{memoir}
+
+\usepackage[left=30mm, right=15mm, top=20mm, bottom=20mm]{geometry}
+\pagestyle{plain}
+\parindent=1.25cm
+\usepackage{indentfirst}
+
+\usepackage{polyglossia}
+\setdefaultlanguage[indentfirst=true,forceheadingpunctuation=false]{russian}
+\setotherlanguages{english}
+
+\IfFontExistsTF{Times New Roman}
+{\setmainfont{Times New Roman}
+\newfontfamily\cyrillicfont{Times New Roman}[Script=Cyrillic]}
+{\setmainfont[Script=Cyrillic]{FreeSerif}}
+
+\IfFontExistsTF{Courier New}
+{\setmonofont{Courier New}
+\newfontfamily\cyrillicfonttt{Courier New}[Script=Cyrillic]}
+{\setmonofont[Script=Cyrillic]{FreeMono}}
+
+\IfFontExistsTF{Arial}
+{\setsansfont{Arial}
+\newfontfamily\cyrillicfontsf{Arial}[Script=Cyrillic]}
+{\setsansfont[Script=Cyrillic]{FreeSans}}
+
+\setsecnumdepth{subsection}
+\renewcommand*{\chapterheadstart}{}
+\renewcommand*{\printchaptername}{}
+\renewcommand*{\chapnumfont}{\normalfont\bfseries}
+\renewcommand*{\afterchapternum}{\hspace{1em}}
+\renewcommand*{\printchaptertitle}{\normalfont\bfseries\centering\MakeUppercase}
+\setbeforesecskip{12pt}
+\setaftersecskip{12pt}
+\setsecheadstyle{\raggedright\normalfont\bfseries}
+\setbeforesubsecskip{14pt}
+\setaftersubsecskip{12pt}
+\setsubsecheadstyle{\raggedright\normalfont\bfseries}
+\setbeforesubsubsecskip{14pt}
+\setaftersubsubsecskip{10pt}
+\setsubsubsecheadstyle{\raggedright\normalfont\bfseries}
+
+\addto\captionsrussian{\renewcommand\contentsname{Содержание}}
+\setrmarg{2.55em plus1fil}
+\renewcommand{\aftertoctitle}{\afterchaptertitle \vspace{-\cftbeforechapterskip}}
+\renewcommand*{\cftchapternumwidth}{1.5em}
+\renewcommand*{\cftchapterfont}{\normalfont\MakeUppercase}
+\renewcommand*{\cftchapterpagefont}{\normalfont}
+\renewcommand*{\cftchapterdotsep}{\cftdotsep}
+\renewcommand*{\cftdotsep}{1}
+\renewcommand*{\cftchapterleader}{\cftdotfill{\cftchapterdotsep}}
+\maxtocdepth{subsection}
+
+\tolerance 1414
+\hbadness 1414
+\emergencystretch 1.5em
+\hfuzz 0.3pt
+\vfuzz \hfuzz
+\clubpenalty=10000
+\widowpenalty=10000
+\brokenpenalty=4991
+
+\makeatletter
+    \def\russian@Alph#1{\ifcase#1\or
+       А\or Б\or В\or Г\or Д\or Е\or Ж\or
+       И\or К\or Л\or М\or Н\or
+       П\or Р\or С\or Т\or У\or Ф\or Х\or
+       Ц\or Ш\or Щ\or Э\or Ю\or Я\else\xpg@ill@value{#1}{russian@Alph}\fi}
+    \def\russian@alph#1{\ifcase#1\or
+       а\or б\or в\or г\or д\or е\or ж\or
+       и\or к\or л\or м\or н\or
+       п\or р\or с\or т\or у\or ф\or х\or
+       ц\or ш\or щ\or э\or ю\or я\else\xpg@ill@value{#1}{russian@alph}\fi}
+\makeatother
+
+\usepackage{graphicx, caption}
+\graphicspath{{images/}}
+\captionsetup[figure]{font=small, width=\textwidth, name=Рисунок, justification=centering}
+\captionsetup[table]{singlelinecheck=false,font=small,width=\textwidth,justification=centering,position=bottom}
+\captiondelim{ \textemdash{} }
+\setkeys{Gin}{width=\textwidth}
+\usepackage[section]{placeins}
+\usepackage{float}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linktoc=all,
+    linktocpage=true,
+    linkcolor=red,
+    citecolor=red,
+    urlcolor=red
+}
+
+\usepackage{enumitem}
+\renewcommand*{\labelitemi}{\normalfont{-}}
+\makeatletter
+    \AddEnumerateCounter{\asbuk}{\russian@alph}
+\makeatother
+\renewcommand{\labelenumii}{\asbuk{enumii})}
+\renewcommand{\labelenumiii}{\arabic{enumiii})}
+\setlist{noitemsep, leftmargin=*}
+\setlist[1]{labelindent=\parindent}
+\setlist[2]{leftmargin=\parindent}
+\setlist[3]{leftmargin=\parindent}
+
+\counterwithout{figure}{chapter}
+\counterwithout{equation}{chapter}
+\counterwithout{table}{chapter}
+
+\usepackage{longtable,ltcaption}
+\usepackage{multirow,makecell}
+\usepackage{booktabs}
+\usepackage{icomma}
+\usepackage{hyphenat}
+\usepackage{textcomp}
+\usepackage{amsmath}
+
+\usepackage{listings}
+\usepackage{fvextra}
+\usepackage{xcolor}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+  backgroundcolor=\color{backcolour},
+  commentstyle=\color{codegreen},
+  keywordstyle=\color{magenta},
+  numberstyle=\tiny\color{codegray},
+  stringstyle=\color{codepurple},
+  basicstyle=\ttfamily\footnotesize,
+  breakatwhitespace=false,
+  breaklines=true,
+  captionpos=b,
+  keepspaces=true,
+  numbers=left,
+  numbersep=5pt,
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  tabsize=4,
+  frame=single,
+  literate=%
+    {а}{{а}}1 {б}{{б}}1 {в}{{в}}1 {г}{{г}}1 {д}{{д}}1
+    {е}{{е}}1 {ё}{{ё}}1 {ж}{{ж}}1 {з}{{з}}1 {и}{{и}}1
+    {й}{{й}}1 {к}{{к}}1 {л}{{л}}1 {м}{{м}}1 {н}{{н}}1
+    {о}{{о}}1 {п}{{п}}1 {р}{{р}}1 {с}{{с}}1 {т}{{т}}1
+    {у}{{у}}1 {ф}{{ф}}1 {х}{{х}}1 {ц}{{ц}}1 {ч}{{ч}}1
+    {ш}{{ш}}1 {щ}{{щ}}1 {ъ}{{ъ}}1 {ы}{{ы}}1
+    {ь}{{ь}}1 {э}{{э}}1 {ю}{{ю}}1 {я}{{я}}1
+    {А}{{А}}1 {Б}{{Б}}1 {В}{{В}}1 {Г}{{Г}}1 {Д}{{Д}}1
+    {Е}{{Е}}1 {Ё}{{Ё}}1 {Ж}{{Ж}}1 {З}{{З}}1 {И}{{И}}1
+    {Й}{{Й}}1 {К}{{К}}1 {Л}{{Л}}1 {М}{{М}}1 {Н}{{Н}}1
+    {О}{{О}}1 {П}{{П}}1 {Р}{{Р}}1 {С}{{С}}1 {Т}{{Т}}1
+    {У}{{У}}1 {Ф}{{Ф}}1 {Х}{{Х}}1 {Ц}{{Ц}}1 {Ч}{{Ч}}1
+    {Ш}{{Ш}}1 {Щ}{{Щ}}1 {Ъ}{{Ъ}}1 {Ы}{{Ы}}1
+    {Ь}{{Ь}}1 {Э}{{Э}}1 {Ю}{{Ю}}1 {Я}{{Я}}1
+    {×}{{$\times$}}1
+}
+\lstset{style=mystyle}
+\renewcommand{\lstlistingname}{Листинг}
+\DeclareCaptionLabelSeparator{dash}{ \textemdash{} }
+\captionsetup[lstlisting]{singlelinecheck=false,font=small,justification=centering,labelsep=dash}
+
+\begin{document}
+\thispagestyle{empty}
+
+\begin{center}
+    МИНИСТЕРСТВО ЦИФРОВОГО РАЗВИТИЯ, СВЯЗИ И МАССОВЫХ КОММУНИКАЦИЙ \\ РОССИЙСКОЙ ФЕДЕРАЦИИ
+
+    \vspace{20pt}
+
+    Федеральное государственное бюджетное образовательное учреждение \\ высшего образования \\
+    «Сибирский государственный университет телекоммуникаций и информатики»
+
+    \vspace{20pt}
+
+    Кафедра телекоммуникационных систем и вычислительных средств \\ (ТС и ВС)
+\end{center}
+
+\vfill
+
+\begin{center}
+    ОТЧЁТ \\
+    о практической работе №5 \\
+    по дисциплине \\
+    \textit{«Основы систем мобильной связи»}
+
+    \vspace{20pt}
+
+    по теме: \\
+    \uppercase{Циклический избыточный код. CRC}
+\end{center}
+
+\vfill
+
+    \noindent Студент: \\
+    \textit{Группа ИКС-433 \hfill Воробьёв Д. А.}
+
+    \vspace{20pt}
+
+    \noindent Преподаватель: \\
+    \textit{заведующий кафедрой \hfill Дроздова В. Г.}
+
+\vfill
+
+\begin{center}
+    Новосибирск 2026 г.
+\end{center}
+
+\newpage
+\setcounter{page}{2}
+\OnehalfSpacing*
+
+\tableofcontents*
+
+
+
+\chapter{Практическая работа №5. Циклический избыточный код. CRC}
+
+\section{Цель и задачи работы}
+
+Цель работы \textemdash{} изучить, как циклический избыточный код применяется для обнаружения ошибок в пакетах данных.
+
+\begin{enumerate}
+  \item Реализовать на C вычисление CRC для пакета заданной длины и проверку пакета на приёмной стороне.
+  \item Повторить расчёт для 250 бит данных.
+  \item По очереди исказить каждый бит длинного пакета и подсчитать обнаруженные и необнаруженные ошибки.
+\end{enumerate}
+
+\section{Краткие теоретические сведения}
+
+Биты пакета задают коэффициенты полинома $M(x)$ над $\mathrm{GF}(2)$ от старшей степени к младшей. Сложение и вычитание выполняются операцией XOR. При степени делителя $G(x)$, равной $r$, передатчик дописывает к данным $r$ нулей и вычисляет остаток
+\[
+  R(x) = x^r M(x) \bmod G(x)
+\]
+Вместо дописанных нулей передатчик записывает остаток в виде $r$ бит. Пакет $x^r M(x)+R(x)$ делится на $G(x)$ без остатка. Приёмник делит принятый пакет целиком. Ненулевой остаток означает обнаруженную ошибку.
+
+\section{Исходные данные}
+
+Номер в журнале группы ИКС-433 \textemdash{} 5, поэтому по табл.~5.1 выбран вариант 5. Длина данных в первом опыте $N=20+5=25$ бит, во втором \textemdash{} 250 бит.
+\[
+  G(x) = x^7+x^6+x^5+x^4+x^3+x+1 \quad (\texttt{11111011})
+\]
+CRC имеет длину 7 бит. Пакеты с CRC содержат 32 и 257 бит.
+
+\clearpage
+\section{Ход работы}
+
+\subsection{Задания 1–3. Вычисление CRC и приём пакета}
+
+Для воспроизводимости в той же среде задано \texttt{srand(5)}. Биты хранятся в \texttt{BitSequence} из предыдущей работы, от старшего к младшему. При делении в остаток сдвигом добавляется очередной бит. Если установлен разряд $x^7$, остаток складывается с маской полинома по XOR. Приёмник той же функцией вычисляет остаток от деления пакета вместе с CRC.
+
+\subsection{Задание 4. Пакет из 250 бит}
+
+Для обеих длин приёмник проверяет исходный пакет и пакет с инвертированным битом 0. Результаты приведены в таблице~\ref{tab:packets}. В обоих опытах приёмник получил нулевой остаток для исходного пакета и обнаружил внесённое искажение.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\shortstack{Данные,\\бит} & \shortstack{Пакет,\\бит} & CRC &
+\shortstack{Остаток без\\искажения} & \shortstack{Остаток при\\инверсии бита 0}\\ \hline
+25 & 32 & \texttt{1111011} & \texttt{0000000} (\texttt{NO}) & \texttt{1101110} (\texttt{YES})\\ \hline
+250 & 257 & \texttt{0101110} & \texttt{0000000} (\texttt{NO}) & \texttt{0101000} (\texttt{YES})\\ \hline
+\end{tabular}
+\caption{Вычисленные CRC и результаты проверки пакетов}
+\label{tab:packets}
+\end{table}
+
+\subsection{Задание 5. Перебор одиночных ошибок}
+
+В пакете из 257 бит по очереди инвертируются позиции от 0 до 256. После каждой проверки бит возвращается в исходное состояние, поэтому в пакете всегда только одна ошибка. Результаты приведены в таблице~\ref{tab:errors}.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|c|c|}
+\hline
+Позиции битов & Итераций & Обнаружено & Не обнаружено\\ \hline
+\texttt{0..256} & 257 & 257 & 0\\ \hline
+\end{tabular}
+\caption{Результаты перебора одиночных ошибок}
+\label{tab:errors}
+\end{table}
+
+Приёмник обнаружил все 257 одиночных ошибок, включая ошибки в семи позициях поля CRC. При такой ошибке к пакету добавляется одночлен $x^k$. У $G(x)$ свободный член равен 1, поэтому $G(x)$ взаимно прост с $x$ и не делит ни одну степень $x$.
+
+\clearpage
+\begingroup
+\SingleSpacing
+\VerbatimInput[frame=single,fontsize=\small,breaklines=true,breakanywhere=true,
+  breakautoindent=false,breakindent=0pt,breaksymbolleft={},breaksymbolright={}]{c-output.txt}
+\captionsetup{hypcap=false}
+\captionof{lstlisting}{Вывод программы на C}
+\endgroup
+
+\clearpage
+\section{Ответы на контрольные вопросы}
+
+\textbf{1) Для чего в мобильных сетях используются CRC-проверки?}
+
+Чтобы обнаруживать искажения данных при передаче. При ненулевом остатке приёмник помечает блок как ошибочный. В зависимости от протокола блок может быть отброшен или запрошен повторно. При нулевом остатке ошибок не обнаружено, хотя некоторые сочетания ошибок могут остаться незамеченными.
+
+\textbf{2) Что такое порождающий полином?}
+
+Это полином над $\mathrm{GF}(2)$, который передатчик и приёмник используют как делитель. Его коэффициенты задают двоичную маску делителя, а степень определяет длину CRC. Выбор полинома влияет на то, какие ошибки можно обнаружить.
+
+\textbf{3) Как вычислить CRC для пакета с данными?}
+
+К данным дописывают столько нулей, какова степень порождающего полинома, и выполняют полиномиальное деление по модулю~2. Деление выполняют с XOR вместо вычитания. Остаток записывают с ведущими нулями до длины CRC и добавляют к исходным данным. Например, для данных \texttt{100100} и делителя \texttt{1101} из методички делимое равно \texttt{100100000}, а CRC равен \texttt{001}.
+
+\section{Вывод}
+
+На C реализованы вычисление CRC и проверка принятых пакетов. В обоих опытах приёмник обнаружил внесённое искажение. При переборе были обнаружены все одиночные ошибки.
+
+\section{Ссылка на репозиторий с кодом}
+
+\begin{center}
+{\small\mbox{\url{https://github.com/Emeteil/mobile-communications-basics}}}
+
+\includegraphics[width=0.27\textwidth]{qr_repo.png}
+\end{center}
+
+\appendix
+\SingleSpacing
+\chapter{Исходный код программы}
+
+\lstinputlisting[language=C,basicstyle=\ttfamily\fontsize{9}{11}\selectfont,caption={Полный исходный код main.c}]{../main.c}
+
+\end{document}
