@@ -304,7 +304,7 @@ int main()
     
     Polynomial poly_x = {0};
     poly_x.feedback_mask = bitseq_create(m);
-    poly_x.feedback_mask.data[0] = 0b00011 << (sizeof(uint8_t) * 8 - m); // 00011 (xor x4 и x5)
+    poly_x.feedback_mask.data[0] = 0b01001 << (sizeof(uint8_t) * 8 - m); // 01001 (xor x2 и x5)
 
     Polynomial poly_y = {0};
     poly_y.feedback_mask = bitseq_create(m);

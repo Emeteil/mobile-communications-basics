@@ -1,0 +1,18 @@
+set windows-shell := ["powershell.exe", "-NoProfile", "-Command"]
+
+[windows]
+build:
+    $cmake = Get-Command cmake.exe -All | Where-Object { ($_.Source -replace '\\', '/') -notlike '*/usr/bin/cmake.exe' } | Select-Object -First 1; if (!$cmake) { throw 'Native Windows CMake was not found on PATH.' }; & $cmake.Source -S . -B build/windows -G Ninja; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $cmake.Source --build build/windows; exit $LASTEXITCODE
+
+[unix]
+build:
+    cmake -S . -B build -G Ninja
+    cmake --build build
+
+[windows]
+run: build
+    Set-Location build; & ./windows/rgr.exe; exit $LASTEXITCODE
+
+[unix]
+run: build
+    cmake -E chdir build ./rgr
